@@ -1,4 +1,3 @@
-**Unit Tests**
 
 Basically unit tests for database and service layers require instance of Application Context. In this case developer should use `AndroidTestCase` or `InstrumentationTestCase`. All test case classes of Android SDK extend `TestCase` class from [JUnit framework](http://developer.android.com/tools/testing/testing_android.html#TestAPI) that gives ability easy to implement tests.
 
