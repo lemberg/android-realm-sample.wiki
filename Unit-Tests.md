@@ -83,3 +83,5 @@ Check if User removed correctly:
         assertTrue("User table is not empty", isEmpty);
     }
 ```
+
+Full implementation you can find [here](https://github.com/lemberg/android-realm-sample/blob/master/app/src/androidTest/java/UserDaoTest.java).
