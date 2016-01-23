@@ -44,7 +44,8 @@ Create you DAO object from RealmManager safe by checking  `checkForOpenRealm()`
 ```java
     private static void checkForOpenRealm() {
         if (mRealm == null || mRealm.isClosed()) {
-            throw new IllegalStateException("RealmManager: Realm is closed, call open() method first");
+            throw new IllegalStateException("RealmManager: Realm is closed,
+            call open() method first");
         }
     }
 ```
