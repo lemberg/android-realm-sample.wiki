@@ -16,14 +16,14 @@ public class UserDaoTest extends InstrumentationTestCase {
         RealmConfiguration realmConfiguration = new RealmConfiguration.Builder(context).build();
         Realm.setDefaultConfiguration(realmConfiguration);
 
-        mRealm = Realm.getDefaultInstance();
-        RealmManager.clear(mRealm);
+        mRealm = RealmManager.open();
+        RealmManager.clear();
     }
 
-    @Override
+     @Override
     protected void tearDown() throws Exception {
         super.tearDown();
-        RealmManager.clear(mRealm);
+        RealmManager.clear();
         mRealm.close();
     }
     
@@ -42,7 +42,7 @@ Check if User was saved correctly:
     public void testSaveUser() throws Exception {
         User saveUser = Generator.generateUser();
 
-        UserDao dao = RealmManager.createUserDao(mRealm);
+        UserDao dao = RealmManager.createUserDao();
         dao.save(saveUser);
         User loadUser = (User) dao.loadBy(saveUser.getId());
 
@@ -56,7 +56,7 @@ Check if User List was saved correctly:
     public void testSaveUserList() {
         List<User> saveList = Generator.generateUserList();
 
-        UserDao dao = RealmManager.createUserDao(mRealm);
+        UserDao dao = RealmManager.createUserDao();
         dao.save(saveList);
         List<User> loadList = dao.loadAll();
 
@@ -71,7 +71,7 @@ Check if User removed correctly:
     public void testRemove() {
         User saveUser = Generator.generateUser();
 
-        UserDao dao = RealmManager.createUserDao(mRealm);
+        UserDao dao = RealmManager.createUserDao();
         dao.save(saveUser);
 
         RealmObject realmObject = dao.loadBy(saveUser.getId());
